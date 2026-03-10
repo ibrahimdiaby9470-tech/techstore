@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diaby TechStore Ultra</title><style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+transition:0.3s;
+}
+
+header{
+background:#0f172a;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header input{
+padding:8px;
+border-radius:5px;
+border:none;
+}
+
+.banner{
+height:320px;
+background:linear-gradient(90deg,#2563eb,#06b6d4);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-size:32px;
+font-weight:bold;
+text-align:center;
+}
+
+.banner p{
+font-size:18px;
+margin-top:10px;
+}
+
+.container{
+padding:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px) scale(1.03);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.price{
+color:green;
+font-weight:bold;
+}
+
+button{
+padding:10px 14px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:6px;
+cursor:pointer;
+margin:4px;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.cart{
+position:fixed;
+right:0;
+top:0;
+width:280px;
+height:100%;
+background:white;
+box-shadow:-4px 0 12px rgba(0,0,0,0.3);
+padding:20px;
+overflow:auto;
+}
+
+.cart h2{
+text-align:center;
+}
+
+.total{
+margin-top:15px;
+font-weight:bold;
+}
+
+.dark{
+background:#0f172a;
+color:white;
+}
+
+.dark .card{
+background:#1e293b;
+}
+
+.dark .cart{
+background:#1e293b;
+color:white;
+}
+
+.login{
+position:fixed;
+top:20%;
+left:40%;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+display:none;
+}
+
+.payment{
+margin-top:20px;
+padding-top:10px;
+border-top:1px solid #ccc;
+}
+
+.stars{
+color:gold;
+}
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:40px;
+}
+
+</style></head><body><header>
+<h2>💻 Diaby TechStore</h2><input type="text" id="search" placeholder="Rechercher un produit"><div>
+<button onclick="toggleDark()">🌙</button>
+<button onclick="showLogin()">Connexion</button>
+</div></header><div class="banner">
+La technologie du futur au Mali
+<p>Ordinateurs • Téléphones • Accessoires</p>
+</div><div class="container"><h2>Produits populaires</h2><div class="grid" id="products"><div class="card">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>Ordinateur HP</h3>
+<div class="stars">★★★★★</div>
+<p class="price">150000</p>
+<button onclick="addToCart('Ordinateur HP',150000)">Ajouter</button>
+</div><div class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+<h3>iPhone</h3>
+<div class="stars">★★★★★</div>
+<p class="price">650000</p>
+<button onclick="addToCart('iPhone',150000)">Ajouter</button>
+</div><div class="card">
+<img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+<h3>MacBook</h3>
+<div class="stars">★★★★★</div>
+<p class="price">650000</p>
+<button onclick="addToCart('MacBook',650000)">Ajouter</button>
+</div><div class="card">
+<img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+<h3>Samsung Galaxy</h3>
+<div class="stars">★★★★★</div>
+<p class="price">500000</p>
+<button onclick="addToCart('Samsung Galaxy',500000)">Ajouter</button>
+</div><div class="card">
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+<h3>Chargeur rapide</h3>
+<div class="stars">★★★★☆</div>
+<p class="price">10000</p>
+<button onclick="addToCart('Chargeur',1000)">Ajouter</button>
+</div><div class="card">
+<img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f">
+<h3>Casque Bluetooth</h3>
+<div class="stars">★★★★☆</div>
+<p class="price">25000</p>
+<button onclick="addToCart('Casque Bluetooth',5000)">Ajouter</button>
+</div></div></div><div class="cart">
+<h2>🛒 Panier</h2>
+<ul id="cartItems"></ul><div class="total">
+Total : <span id="totalPrice">0</span> FCFA
+</div><div class="payment">
+<h3>Paiement</h3>
+<button onclick="pay('Orange Money')">Orange Money</button>
+<button onclick="pay('Wave')">Wave</button>
+<button onclick="pay('Moov Money')">Moov</button>
+</div></div><div class="login" id="loginBox">
+<h3>Connexion</h3>
+<input placeholder="Nom"><br><br>
+<input type="password" placeholder="Mot de passe"><br><br>
+<button onclick="hideLogin()">Se connecter</button>
+</div><footer>
+<p>© 2026 Diaby TechStore Ultra</p>
+<p>Ordinateurs • Smartphones • Accessoires Tech</p>
+</footer><script>
+
+let total=0
+
+function addToCart(product,price){
+
+let cart=document.getElementById("cartItems")
+let li=document.createElement("li")
+li.innerText=product+" - "+price+" FCFA"
+cart.appendChild(li)
+
+total+=price
+
+document.getElementById("totalPrice").innerText=total
+
+}
+
+function toggleDark(){
+
+document.body.classList.toggle("dark")
+
+}
+
+function showLogin(){
+
+document.getElementById("loginBox").style.display="block"
+
+}
+
+function hideLogin(){
+
+alert("Connexion réussie")
+
+document.getElementById("loginBox").style.display="none"
+
+}
+
+function pay(method){
+
+let message=""
+
+if(method==='Orange Money'){
+message="Envoyez le paiement Orange Money au numéro : +223 94 70 22 54 ou +223 77 64 60 97" 
+}
+else if(method==='Wave'){
+message="Paiement Wave disponible bientôt. Contactez le vendeur." 
+}
+else if(method==='Moov Money'){
+message="Paiement Moov Money disponible bientôt. Contactez le vendeur." 
+}
+
+alert(message)
+
+}
+
+// recherche produit
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let filter=this.value.toLowerCase()
+let cards=document.querySelectorAll(".card")
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase()
+
+card.style.display=text.includes(filter)?"block":"none"
+
+})
+
+})
+
+</script></body>
+</html>
